@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medas+</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'media', // Enables automatic dark mode based on device settings
+        theme: {
+          extend: {
+            colors: {
+              neu: {
+                base: '#e0e0e0',
+                shadow: '#bebebe',
+                light: '#ffffff',
+                text: '#4a5568',
+                accent: '#6b7c93',
+                // Dark mode specific colors
+                dark: {
+                  base: '#212121',
+                  shadow: '#151515',
+                  light: '#2d2d2d',
+                  text: '#e2e8f0'
+                }
+              }
+            },
+            fontFamily: {
+              sans: ['Nunito', 'Segoe UI', 'Roboto', 'sans-serif'],
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-out forwards',
+              'slide-up': 'slideUp 0.5s ease-out forwards',
+              'scale-in': 'scaleIn 0.3s ease-out forwards',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #e0e0e0;
+        color: #4a5568;
+        font-family: 'Nunito', sans-serif;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      
+      /* Dark mode overrides for body */
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #212121;
+          color: #e2e8f0;
+        }
+      }
+
+      /* Hide scrollbar for cleaner look */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #c0c0c0; 
+        border-radius: 3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        ::-webkit-scrollbar-thumb {
+          background: #4a4a4a; 
+        }
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #a0a0a0; 
+      }
+      
+      .neu-text-shadow {
+        text-shadow: 2px 2px 4px rgba(163,177,198,0.4), -2px -2px 4px rgba(255,255,255,0.8);
+      }
+      
+      @media (prefers-color-scheme: dark) {
+        .neu-text-shadow {
+          text-shadow: 2px 2px 4px rgba(0,0,0,0.5), -1px -1px 2px rgba(255,255,255,0.1);
+        }
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      
+      @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes scaleIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "name": "Medas+",
+  "description": "A medical reference application featuring a soft, neumorphic UI design. Users can search through a comprehensive database of diseases to retrieve symptoms, treatments, and prevention methods powered by AI.",
+  "requestFramePermissions": []
+}
