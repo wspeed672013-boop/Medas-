@@ -5,13 +5,15 @@ interface NeuProps {
   className?: string;
   onClick?: () => void;
   onMouseEnter?: () => void;
+  style?: React.CSSProperties;
 }
 
-export const NeuCard: React.FC<NeuProps> = ({ children, className = "", onClick, onMouseEnter }) => {
+export const NeuCard: React.FC<NeuProps> = ({ children, className = "", onClick, onMouseEnter, style }) => {
   return (
     <div 
       onClick={onClick}
       onMouseEnter={onMouseEnter}
+      style={style}
       className={`
         bg-[#e0e0e0] dark:bg-[#212121]
         rounded-3xl 
@@ -31,10 +33,11 @@ export const NeuCard: React.FC<NeuProps> = ({ children, className = "", onClick,
   );
 };
 
-export const NeuButton: React.FC<NeuProps> = ({ children, className = "", onClick }) => {
+export const NeuButton: React.FC<NeuProps> = ({ children, className = "", onClick, style }) => {
   return (
     <button 
       onClick={onClick}
+      style={style}
       className={`
         bg-[#e0e0e0] dark:bg-[#212121]
         rounded-full 
@@ -60,11 +63,13 @@ export const NeuButton: React.FC<NeuProps> = ({ children, className = "", onClic
 
 interface NeuInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   className?: string;
+  style?: React.CSSProperties;
 }
 
-export const NeuInput: React.FC<NeuInputProps> = ({ className = "", ...props }) => {
+export const NeuInput: React.FC<NeuInputProps> = ({ className = "", style, ...props }) => {
   return (
     <input 
+      style={style}
       className={`
         w-full
         bg-[#e0e0e0] dark:bg-[#212121]

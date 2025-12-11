@@ -9,8 +9,10 @@ const App: React.FC = () => {
   // UI Configuration State (For Dev Page 2)
   const [uiConfig, setUiConfig] = useState({
     appTitle: 'Medas+',
+    accentColor: '#4a5568', // Default text color
     searchPlaceholder: 'Search for a disease...',
     symptomCheckerLabel: 'NEW AI SYMPTOM CHECKER',
+    btnText_AutoFill: 'AI AUTOFILL (ADD 20 DISEASES)',
     enableChatbot: true,
     enableGames: true,
     enableEasterEggs: true,
@@ -603,14 +605,20 @@ const App: React.FC = () => {
 
   // UI Editor Login
   const handleUiLogin = () => {
-    if (uiAuthId === "Designer" && uiAuthPass === "UI_MASTER") {
+    const CREDENTIALS: Record<string, string> = {
+      "Devansh": "DEVANSH",
+      "Raja": "RAJA",
+      "Hunar": "HUNNUBHAI"
+    };
+
+    if (CREDENTIALS[uiAuthId] && CREDENTIALS[uiAuthId] === uiAuthPass) {
       setIsUiAuthOpen(false);
       setIsUiEditorOpen(true);
       setUiAuthId('');
       setUiAuthPass('');
       setUiAuthError('');
     } else {
-      setUiAuthError("Access Denied: Invalid UI Credentials");
+      setUiAuthError("Access Denied: Invalid Credentials");
     }
   };
 
@@ -771,7 +779,10 @@ const App: React.FC = () => {
                onMouseLeave={handleMouseLeavePlus}
                onClick={handlePlusClick}
              >
-                <div className="w-12 h-12 rounded-full bg-[#e0e0e0] dark:bg-[#212121] shadow-[5px_5px_10px_rgb(163,177,198,0.6),-5px_-5px_10px_rgba(255,255,255,0.8)] dark:shadow-[5px_5px_10px_#151515,-5px_-5px_10px_#2d2d2d] flex items-center justify-center text-neu-text dark:text-neu-dark-text text-xl font-bold transition-all active:shadow-inner">
+                <div 
+                  className="w-12 h-12 rounded-full bg-[#e0e0e0] dark:bg-[#212121] shadow-[5px_5px_10px_rgb(163,177,198,0.6),-5px_-5px_10px_rgba(255,255,255,0.8)] dark:shadow-[5px_5px_10px_#151515,-5px_-5px_10px_#2d2d2d] flex items-center justify-center text-neu-text dark:text-neu-dark-text text-xl font-bold transition-all active:shadow-inner"
+                  style={{color: uiConfig.accentColor}}
+                >
                   +
                 </div>
                 
@@ -786,6 +797,7 @@ const App: React.FC = () => {
 
           <h1 
             onClick={handleLogoClick}
+            style={{color: uiConfig.accentColor}}
             className="text-5xl font-bold text-neu-text dark:text-neu-dark-text tracking-normal neu-text-shadow cursor-pointer select-none active:scale-95 transition-transform font-sans"
           >
             {uiConfig.appTitle}
@@ -958,7 +970,7 @@ const App: React.FC = () => {
               {/* Header */}
               <div className="p-4 bg-[#e0e0e0] dark:bg-[#212121] border-b border-gray-300 dark:border-gray-700 flex justify-between items-center shadow-sm relative z-10">
                 <div className="flex items-center space-x-2">
-                   <span className="text-2xl">💬</span>
+                   <span className="text-2xl">🤖</span>
                    <h3 className="font-bold text-gray-700 dark:text-gray-200">Medas+ Assistant</h3>
                 </div>
                 <button onClick={() => setIsChatOpen(false)} className="text-gray-500 hover:text-gray-800 dark:hover:text-gray-200">✕</button>
@@ -999,9 +1011,10 @@ const App: React.FC = () => {
           <div className="flex flex-col items-center space-y-2">
              <button 
                onClick={() => setIsChatOpen(!isChatOpen)}
+               style={{color: uiConfig.accentColor}}
                className="w-16 h-16 rounded-full bg-[#e0e0e0] dark:bg-[#212121] shadow-[8px_8px_16px_#bebebe,-8px_-8px_16px_#ffffff] dark:shadow-[8px_8px_16px_#151515,-8px_-8px_16px_#2d2d2d] flex items-center justify-center text-3xl hover:scale-105 active:scale-95 transition-all z-50 text-neu-text dark:text-neu-dark-text"
              >
-               💬
+               🤖
              </button>
              <span className="text-xs font-bold text-gray-500 dark:text-gray-400 bg-[#e0e0e0]/80 dark:bg-[#212121]/80 px-2 py-1 rounded-lg backdrop-blur-sm shadow-sm">
                {uiConfig.symptomCheckerLabel}
@@ -1043,7 +1056,7 @@ const App: React.FC = () => {
         title="UI Editor Access"
       >
         <div className="space-y-4">
-          <p className="text-gray-600 dark:text-gray-300 text-sm">Enter Designer Credentials to modify UI.</p>
+          <p className="text-gray-600 dark:text-gray-300 text-sm">Enter Authorized Credentials to modify UI.</p>
           <NeuInput 
             placeholder="Designer ID" 
             value={uiAuthId}
@@ -1147,7 +1160,7 @@ const App: React.FC = () => {
                      {autoAddLoading ? (
                        <span className="animate-pulse">GENERATING DATA...</span>
                      ) : (
-                       <span>AI AUTOFILL (ADD 20 DISEASES)</span>
+                       <span>{uiConfig.btnText_AutoFill}</span>
                      )}
                    </button>
                 </div>
@@ -1235,96 +1248,111 @@ const App: React.FC = () => {
         </div>
       )}
 
-      {/* DEV PAGE 2: UI EDITOR DASHBOARD */}
+      {/* DEV PAGE 2: UI BLUEPRINT EDITOR (X-RAY SIDEBAR) */}
       {isUiEditorOpen && (
-        <div className="fixed inset-0 z-[100] bg-slate-100 dark:bg-slate-900 overflow-y-auto animate-fade-in text-slate-800 dark:text-slate-200">
-          <div className="sticky top-0 z-10 bg-white dark:bg-slate-800 border-b border-slate-300 dark:border-slate-700 p-4 flex justify-between items-center shadow-lg">
-             <div className="flex items-center space-x-4">
-               <h2 className="text-2xl font-bold text-blue-600">UI <span className="text-slate-500 font-light">BLUEPRINT EDITOR</span></h2>
-               <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded-full font-bold">DEV MODE 2</span>
+        <div className="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-2xl z-[200] border-l border-slate-300 dark:border-slate-700 overflow-y-auto animate-slide-up">
+           <div className="sticky top-0 z-10 bg-slate-100/95 dark:bg-slate-800/95 border-b border-slate-300 dark:border-slate-700 p-4 flex justify-between items-center shadow-sm">
+             <div>
+               <h2 className="text-lg font-bold text-blue-600">UI BLUEPRINT EDITOR</h2>
+               <div className="text-xs text-slate-500 font-mono">DEV MODE 2 • X-RAY VIEW</div>
              </div>
              <button 
                onClick={() => setIsUiEditorOpen(false)}
-               className="px-6 py-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 rounded-full font-bold transition-colors"
+               className="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
              >
-               Close Editor
+               ✕
              </button>
-          </div>
+           </div>
 
-          <div className="p-8 max-w-4xl mx-auto space-y-10">
-            {/* Branding Section */}
-            <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-xl space-y-6">
-               <h3 className="text-xl font-bold border-b pb-2 border-slate-200 dark:border-slate-700">Branding & Text</h3>
-               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-semibold text-slate-500 mb-1">Application Title</label>
-                    <input 
-                      value={uiConfig.appTitle}
-                      onChange={(e) => setUiConfig({...uiConfig, appTitle: e.target.value})}
-                      className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-slate-500 mb-1">Search Placeholder</label>
-                    <input 
-                      value={uiConfig.searchPlaceholder}
-                      onChange={(e) => setUiConfig({...uiConfig, searchPlaceholder: e.target.value})}
-                      className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-slate-500 mb-1">Footer Text</label>
-                    <input 
-                      value={uiConfig.footerText}
-                      onChange={(e) => setUiConfig({...uiConfig, footerText: e.target.value})}
-                      className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-slate-500 mb-1">Symptom Checker Label</label>
-                    <input 
-                      value={uiConfig.symptomCheckerLabel}
-                      onChange={(e) => setUiConfig({...uiConfig, symptomCheckerLabel: e.target.value})}
-                      className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900"
-                    />
-                  </div>
+           <div className="p-6 space-y-8">
+             
+             {/* View Controls */}
+             <div className="space-y-3">
+               <h3 className="text-sm font-bold uppercase text-slate-400 tracking-wider">Active View</h3>
+               <div className="grid grid-cols-2 gap-2">
+                 <button 
+                   onClick={() => setIsDevModalOpen(false)}
+                   className={`p-2 rounded text-sm font-bold border transition-all ${!isDevModalOpen ? 'bg-blue-100 border-blue-400 text-blue-700' : 'bg-slate-100 border-slate-200 text-slate-500'}`}
+                 >
+                   Home Page
+                 </button>
+                 <button 
+                   onClick={() => setIsDevModalOpen(true)}
+                   className={`p-2 rounded text-sm font-bold border transition-all ${isDevModalOpen ? 'bg-green-100 border-green-400 text-green-700' : 'bg-slate-100 border-slate-200 text-slate-500'}`}
+                 >
+                   Dev Dashboard
+                 </button>
                </div>
-            </div>
+             </div>
 
-            {/* Feature Toggles */}
-            <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-xl space-y-6">
-               <h3 className="text-xl font-bold border-b pb-2 border-slate-200 dark:border-slate-700">Feature Toggles</h3>
-               <div className="space-y-4">
-                  <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900 rounded-lg">
-                    <span className="font-medium">Enable Chatbot</span>
-                    <button 
-                      onClick={() => setUiConfig({...uiConfig, enableChatbot: !uiConfig.enableChatbot})}
-                      className={`w-12 h-6 rounded-full transition-colors relative ${uiConfig.enableChatbot ? 'bg-green-500' : 'bg-gray-400'}`}
-                    >
-                      <span className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${uiConfig.enableChatbot ? 'left-7' : 'left-1'}`}></span>
-                    </button>
-                  </div>
-                  <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900 rounded-lg">
-                    <span className="font-medium">Enable Mini-Games (Medas Run)</span>
-                    <button 
-                      onClick={() => setUiConfig({...uiConfig, enableGames: !uiConfig.enableGames})}
-                      className={`w-12 h-6 rounded-full transition-colors relative ${uiConfig.enableGames ? 'bg-green-500' : 'bg-gray-400'}`}
-                    >
-                      <span className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${uiConfig.enableGames ? 'left-7' : 'left-1'}`}></span>
-                    </button>
-                  </div>
-                  <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900 rounded-lg">
-                    <span className="font-medium">Enable Easter Eggs (X-Ray, Confetti)</span>
-                    <button 
-                      onClick={() => setUiConfig({...uiConfig, enableEasterEggs: !uiConfig.enableEasterEggs})}
-                      className={`w-12 h-6 rounded-full transition-colors relative ${uiConfig.enableEasterEggs ? 'bg-green-500' : 'bg-gray-400'}`}
-                    >
-                      <span className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${uiConfig.enableEasterEggs ? 'left-7' : 'left-1'}`}></span>
-                    </button>
-                  </div>
-               </div>
-            </div>
-          </div>
+             {/* Styling */}
+             <div className="space-y-4">
+                <h3 className="text-sm font-bold uppercase text-slate-400 tracking-wider">Styling</h3>
+                <div>
+                   <label className="block text-xs font-semibold text-slate-500 mb-1">Accent Color</label>
+                   <div className="flex items-center space-x-3">
+                     <input 
+                       type="color"
+                       value={uiConfig.accentColor}
+                       onChange={(e) => setUiConfig({...uiConfig, accentColor: e.target.value})}
+                       className="h-10 w-20 rounded cursor-pointer border-0 p-0"
+                     />
+                     <span className="text-xs font-mono bg-slate-200 dark:bg-slate-800 px-2 py-1 rounded">{uiConfig.accentColor}</span>
+                   </div>
+                </div>
+             </div>
+
+             {/* Texts */}
+             <div className="space-y-4">
+                <h3 className="text-sm font-bold uppercase text-slate-400 tracking-wider">Labels & Text</h3>
+                <div className="space-y-3">
+                   <div>
+                     <label className="block text-xs font-semibold text-slate-500 mb-1">App Title</label>
+                     <input 
+                       value={uiConfig.appTitle}
+                       onChange={(e) => setUiConfig({...uiConfig, appTitle: e.target.value})}
+                       className="w-full p-2 text-sm rounded border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 focus:border-blue-500 outline-none"
+                     />
+                   </div>
+                   <div>
+                     <label className="block text-xs font-semibold text-slate-500 mb-1">Search Placeholder</label>
+                     <input 
+                       value={uiConfig.searchPlaceholder}
+                       onChange={(e) => setUiConfig({...uiConfig, searchPlaceholder: e.target.value})}
+                       className="w-full p-2 text-sm rounded border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 focus:border-blue-500 outline-none"
+                     />
+                   </div>
+                   <div>
+                     <label className="block text-xs font-semibold text-slate-500 mb-1">Auto-Fill Button Text</label>
+                     <input 
+                       value={uiConfig.btnText_AutoFill}
+                       onChange={(e) => setUiConfig({...uiConfig, btnText_AutoFill: e.target.value})}
+                       className="w-full p-2 text-sm rounded border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 focus:border-blue-500 outline-none"
+                     />
+                   </div>
+                </div>
+             </div>
+
+             {/* Toggles */}
+             <div className="space-y-4">
+                <h3 className="text-sm font-bold uppercase text-slate-400 tracking-wider">Features</h3>
+                <div className="space-y-2 text-sm">
+                   <label className="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-800 rounded">
+                      <span>Enable Chatbot</span>
+                      <input type="checkbox" checked={uiConfig.enableChatbot} onChange={() => setUiConfig({...uiConfig, enableChatbot: !uiConfig.enableChatbot})} />
+                   </label>
+                   <label className="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-800 rounded">
+                      <span>Enable Games</span>
+                      <input type="checkbox" checked={uiConfig.enableGames} onChange={() => setUiConfig({...uiConfig, enableGames: !uiConfig.enableGames})} />
+                   </label>
+                   <label className="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-800 rounded">
+                      <span>Enable Easter Eggs</span>
+                      <input type="checkbox" checked={uiConfig.enableEasterEggs} onChange={() => setUiConfig({...uiConfig, enableEasterEggs: !uiConfig.enableEasterEggs})} />
+                   </label>
+                </div>
+             </div>
+
+           </div>
         </div>
       )}
 
